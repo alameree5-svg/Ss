@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>لوحة التحكم | سونا للتوظيف</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">سونا للتوظيف</div>
+    <nav>
+      <a data-page="dashboard" class="active">لوحة التحكم</a>
+      <a data-page="services">الخدمات</a>
+      <a data-page="employees">الموظفون</a>
+      <a data-page="contracts">العقود</a>
+      <a data-page="reports">التقارير</a>
+      <a data-page="settings">الإعدادات</a>
+      <a id="logout">تسجيل الخروج</a>
+    </nav>
+  </aside>
+  <main>
+    <header class="topbar">
+      <div class="welcome"><span id="welcomeText"></span></div>
+    </header>
+
+    <section id="dashboard" class="page show">
+      <h2>نظرة عامة</h2>
+      <div class="cards">
+        <div class="card"><div class="label">إجمالي العقود</div><div id="kpi-count" class="value">0</div></div>
+        <div class="card"><div class="label">الإيراد (قبل الضريبة)</div><div id="kpi-subtotal" class="value">0</div></div>
+        <div class="card"><div class="label">الإيراد (شامل الضريبة)</div><div id="kpi-total" class="value">0</div></div>
+      </div>
+    </section>
+
+    <section id="services" class="page">
+      <div class="headrow">
+        <h2>الخدمات</h2>
+        <button id="addServiceBtn">+ إضافة خدمة</button>
+      </div>
+      <table id="servicesTable"></table>
+    </section>
+
+    <section id="employees" class="page">
+      <div class="headrow">
+        <h2>الموظفون / المسؤولون</h2>
+        <button id="addEmployeeBtn">+ إضافة موظف</button>
+      </div>
+      <table id="employeesTable"></table>
+    </section>
+
+    <section id="contracts" class="page">
+      <div class="headrow">
+        <h2>العقود</h2>
+        <button id="addContractBtn">+ عقد جديد</button>
+      </div>
+      <div class="filters">
+        من: <input type="date" id="fFrom"> إلى: <input type="date" id="fTo">
+        موظف: <select id="fEmployee"></select>
+        <button id="refreshContracts">تحديث</button>
+      </div>
+      <table id="contractsTable"></table>
+    </section>
+
+    <section id="reports" class="page">
+      <h2>التقارير</h2>
+      <div class="filters">
+        من: <input type="date" id="rFrom"> إلى: <input type="date" id="rTo">
+        طريقة الدفع: <select id="rPay"><option value="">الكل</option><option>نقدي</option><option>بطاقة</option><option>تحويل</option></select>
+        <button id="runReport">اعرض التقرير</button>
+        <button id="exportContractsCSV">تصدير العقود CSV</button>
+        <button id="exportSalesCSV">تصدير المبيعات CSV</button>
+      </div>
+      <div id="reportSummary"></div>
+      <h3>حسب الموظف</h3>
+      <table id="reportEmployees"></table>
+    </section>
+
+    <section id="settings" class="page">
+      <h2>الإعدادات</h2>
+      <label>نسبة الضريبة (VAT)</label>
+      <input id="vatPercent" type="number" value="5" step="0.1">
+      <div class="row">
+        <label>الرقم الضريبي</label>
+        <input id="taxNumber" placeholder="اختياري">
+        <label><input id="hideTaxNumber" type="checkbox"> إخفاء الرقم الضريبي في الفاتورة</label>
+      </div>
+      <p class="muted tiny">تؤخذ الضريبة تلقائياً في حساب الفاتورة بنسبة 5% افتراضياً.</p>
+    </section>
+
+    <dialog id="modal">
+      <form method="dialog" id="modalForm"></form>
+    </dialog>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

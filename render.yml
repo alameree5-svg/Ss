@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: sona-recruitment-pro
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: VAT_PERCENT
+        value: "5"
+      - key: DB_PATH
+        value: /data/data.db
+      - key: UPLOAD_DIR
+        value: /data/uploads
+      - key: JWT_SECRET
+        generateValue: true
+    disk:
+      name: data
+      mountPath: /data
+      sizeGB: 1
+    autoDeploy: true
